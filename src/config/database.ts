@@ -1,8 +1,7 @@
 import mongoose from 'mongoose';
 
 export const connectDB = async () => {
-  await mongoose.connect(
-    // 'mongodb+srv://priyanshis_db_user:IBDcDXPfXgRGOGuU@nodejslearning.wd7d9vs.mongodb.net/devConnect'
-    'mongodb+srv://priyanshis_db_user:IBDcDXPfXgRGOGuU@nodejslearning.wd7d9vs.mongodb.net/devConnect'
-  );
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error('MONGODB_URI is not set in .env');
+  await mongoose.connect(uri);
 };
